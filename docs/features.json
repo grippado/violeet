@@ -1,0 +1,511 @@
+{
+  "updated": "2026-12-10",
+  "version": "0.12.0",
+  "statuses": [
+    {
+      "id": "producao",
+      "label": "em produção",
+      "description": "No ar e com uso real registrado."
+    },
+    {
+      "id": "testes",
+      "label": "em testes",
+      "description": "No ar, mas ainda sem validação real registrada: falta ver no navegador, no celular ou com dados reais."
+    },
+    {
+      "id": "experimental",
+      "label": "experimental",
+      "description": "Depende de configuração, funciona em parte ou tem um limite declarado."
+    },
+    {
+      "id": "planejado",
+      "label": "planejado",
+      "description": "Ainda não existe; está na fila de trabalho."
+    }
+  ],
+  "areas": [
+    {
+      "id": "lancador",
+      "title": "Lançador",
+      "summary": "O diálogo de nova sessão (Cmd+K), por onde cada sessão começa.",
+      "features": [
+        {
+          "id": "lancador-texto-livre",
+          "name": "Nova sessão por texto livre",
+          "summary": "Abre uma sessão escrevendo o pedido, escolhendo o agente e a pasta de trabalho.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "lancador-imagens",
+          "name": "Imagens no primeiro pedido",
+          "summary": "Anexa imagens ao pedido que abre a sessão.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "lancador-melhorar-prompt",
+          "name": "Melhorar prompt no lançador",
+          "summary": "Reescreve o pedido antes de enviar, e você decide se usa a sugestão.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "lancador-celular",
+          "name": "Lançador no celular",
+          "summary": "Ocupa a tela inteira no celular e mantém o campo do pedido visível com o teclado aberto, inclusive no app instalado na tela inicial do iPhone.",
+          "status": "producao",
+          "since": "0.2.1"
+        },
+        {
+          "id": "lancador-nome-sessao",
+          "name": "Nome da sessão no lançador",
+          "summary": "Campo opcional no cabeçalho do diálogo para a sessão já nascer com nome, sem ocupar o espaço do pedido.",
+          "status": "testes",
+          "since": "0.10.0"
+        },
+        {
+          "id": "lancador-diretorio",
+          "name": "Pasta de trabalho junto dos workspaces",
+          "summary": "No desktop, a pasta da sessão vira mais uma opção na linha dos workspaces, destacada quando preenchida.",
+          "status": "testes",
+          "since": "0.11.1"
+        },
+        {
+          "id": "lancador-review-por-link",
+          "name": "Review a partir do link de uma PR",
+          "summary": "Abre uma sessão de review do flux colando o link da pull request.",
+          "status": "testes",
+          "since": "0.6.0"
+        }
+      ]
+    },
+    {
+      "id": "coluna",
+      "title": "Coluna de sessões e cards",
+      "summary": "A lista lateral onde cada sessão vira um card, agrupada em seções.",
+      "features": [
+        {
+          "id": "secoes",
+          "name": "Seções para agrupar sessões",
+          "summary": "Organiza as sessões por projeto, por tipo de trabalho ou do jeito que fizer sentido.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "secoes-accordion",
+          "name": "Seções em accordion",
+          "summary": "Cada seção abre e fecha para mostrar só o que importa agora.",
+          "status": "producao",
+          "since": "0.1.0"
+        },
+        {
+          "id": "header-lateral",
+          "name": "Header na lateral e gaveta no celular",
+          "summary": "O nome e o ícone do violeet ficam no topo da coluna, e no celular a coluna vira uma gaveta.",
+          "status": "producao",
+          "since": "0.1.0"
+        },
+        {
+          "id": "ordem-manual",
+          "name": "Ordem manual de seções e sessões",
+          "summary": "Reordena seções e sessões por arrasto, por menu ou pelo teclado, e a ordem fica salva.",
+          "status": "producao",
+          "since": "0.5.10"
+        },
+        {
+          "id": "cor-secao",
+          "name": "Cor de destaque da seção",
+          "summary": "Cada seção pode ter uma cor do tema que pinta o fundo do cabeçalho.",
+          "status": "testes",
+          "since": "0.1.1"
+        },
+        {
+          "id": "secao-status",
+          "name": "Estados no cabeçalho da seção",
+          "summary": "Mostra quantas sessões estão aguardando, ativas, ociosas ou terminadas em cada seção; a contagem de aguardando depende de o agente avisar que está esperando.",
+          "status": "testes",
+          "since": "0.5.11"
+        },
+        {
+          "id": "secao-menu",
+          "name": "Menu de ações da seção",
+          "summary": "Cor, título, mover e remover a seção num menu no cabeçalho, com confirmação para remover.",
+          "status": "testes",
+          "since": "0.5.11"
+        },
+        {
+          "id": "card-enxuto",
+          "name": "Card enxuto",
+          "summary": "O card mostra agente, lugar, título, período e estado, e deixa os números da sessão para a barra.",
+          "status": "testes",
+          "since": "0.1.1"
+        },
+        {
+          "id": "card-terminal-simples",
+          "name": "Card de terminal simples",
+          "summary": "Terminal sem agente ocupa uma linha, com a pasta atual e um botão para encerrar e arquivar.",
+          "status": "testes",
+          "since": "0.1.2"
+        },
+        {
+          "id": "arquivar-encerrada",
+          "name": "Arquivar a sessão encerrada",
+          "summary": "Arquiva a sessão direto da faixa que aparece quando o terminal termina.",
+          "status": "testes",
+          "since": "0.4.0"
+        },
+        {
+          "id": "versao-header",
+          "name": "Versão e selo alpha no header",
+          "summary": "A versão em uso aparece no topo da coluna, no desktop e no celular.",
+          "status": "testes",
+          "since": "0.1.1"
+        },
+        {
+          "id": "pooling",
+          "name": "Janela flux:pooling",
+          "summary": "Mostra as sessões vivas em raias de prospect, build e review, com a raia escolhida pelo verbo da sessão ou à mão.",
+          "status": "testes",
+          "since": "0.6.0"
+        },
+        {
+          "id": "selo-pr-terceiro",
+          "name": "Selo de PR de terceiro",
+          "summary": "Marca no card quando a sessão revisa a PR de outra pessoa; só existe com o review por link configurado e com uma única PR no pedido.",
+          "status": "experimental",
+          "since": "0.6.1"
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal e composer",
+      "summary": "O terminal de cada sessão e a caixa de mensagem logo abaixo dele.",
+      "features": [
+        {
+          "id": "terminal-de-verdade",
+          "name": "Sessões em terminais de verdade",
+          "summary": "Cada sessão é um terminal no navegador, com o agente rodando como rodaria na sua máquina.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "sessao-continua",
+          "name": "A sessão continua sem a aba",
+          "summary": "Fechar o navegador não encerra nada: o agente segue rodando e a tela volta do jeito que ficou.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "base-linear",
+          "name": "Interface linear e botoeira",
+          "summary": "Terminal e coluna de sessões lado a lado, com os botões da sessão num só lugar.",
+          "status": "producao",
+          "since": "0.1.0"
+        },
+        {
+          "id": "barra-dados",
+          "name": "Barra de dados da sessão",
+          "summary": "Modelo, esforço, contexto restante e tokens de entrada, cache e saída logo acima do input.",
+          "status": "producao",
+          "since": "0.1.1"
+        },
+        {
+          "id": "barra-contexto",
+          "name": "Tamanho do contexto na barra",
+          "summary": "Mostra o contexto usado sobre o tamanho da janela do modelo, por exemplo 790k/1m.",
+          "status": "testes",
+          "since": "0.5.8"
+        },
+        {
+          "id": "botoeira-composer",
+          "name": "Botoeira do composer",
+          "summary": "Esc interrompe o turno e devolve ao rascunho o último texto enviado; enviar e “to new session” ficam ao lado do input.",
+          "status": "producao",
+          "since": "0.1.2"
+        },
+        {
+          "id": "input-recolhivel",
+          "name": "Input que fecha e abre",
+          "summary": "Recolhe a caixa de mensagem para o terminal ganhar a altura da tela.",
+          "status": "producao",
+          "since": "0.1.2"
+        },
+        {
+          "id": "composer-imagens",
+          "name": "Imagens no composer com a sessão rodando",
+          "summary": "Cola, arrasta ou escolhe imagens para mandar ao agente no meio da conversa.",
+          "status": "producao",
+          "since": "0.2.0"
+        },
+        {
+          "id": "composer-enxuto",
+          "name": "Contador e anexo dentro do input",
+          "summary": "O contador de bytes e o botão de anexar ficam no rodapé da caixa, sem roubar altura.",
+          "status": "producao",
+          "since": "0.3.1"
+        },
+        {
+          "id": "composer-melhorar-prompt",
+          "name": "Melhorar prompt no composer",
+          "summary": "Reescreve a mensagem como continuação da conversa, com desfazer, e nada é enviado sozinho.",
+          "status": "testes",
+          "since": "0.4.0"
+        },
+        {
+          "id": "foco-teclado",
+          "name": "Foco visível de teclado",
+          "summary": "Todo botão mostra um anel de foco ao navegar com Tab, nos dois temas.",
+          "status": "testes",
+          "since": "0.1.3"
+        }
+      ]
+    },
+    {
+      "id": "retomar",
+      "title": "Retomar e handoff",
+      "summary": "Continuar um trabalho numa sessão nova sem perder o fio.",
+      "features": [
+        {
+          "id": "handoff-segundo-plano",
+          "name": "Handoff em segundo plano",
+          "summary": "O botão “to new session” prepara o resumo para a próxima sessão enquanto o terminal e o composer seguem livres.",
+          "status": "producao",
+          "since": "0.1.5"
+        },
+        {
+          "id": "retomar-claude",
+          "name": "Retomar sessões do Claude Code",
+          "summary": "Lista as sessões recentes do Claude Code, inclusive as abertas fora do violeet, e retoma numa sessão nova, com fork opcional.",
+          "status": "producao",
+          "since": "0.5.13"
+        },
+        {
+          "id": "retomar-titulo",
+          "name": "Título da sessão no retomar",
+          "summary": "Cada sessão aparece pelo título dado, pelo título automático ou pelo primeiro pedido.",
+          "status": "testes",
+          "since": "0.7.0"
+        },
+        {
+          "id": "retomar-dialogo",
+          "name": "Diálogo de retomar",
+          "summary": "Um botão no header abre a lista de sessões à esquerda e o detalhe da escolhida à direita.",
+          "status": "testes",
+          "since": "0.8.0"
+        },
+        {
+          "id": "retomar-tldr",
+          "name": "Resumo de sessão encerrada",
+          "summary": "Mostra um TLDR e um handoff da sessão encerrada, montados do próprio histórico, sem chamar modelo.",
+          "status": "testes",
+          "since": "0.8.0"
+        },
+        {
+          "id": "retomar-nova-sessao",
+          "name": "Começar em nova sessão",
+          "summary": "Abre o lançador na pasta da sessão encerrada, com o handoff como primeiro pedido.",
+          "status": "testes",
+          "since": "0.8.0"
+        },
+        {
+          "id": "retomar-carregar-mais",
+          "name": "Carregar mais e busca no retomar",
+          "summary": "Busca páginas seguintes de sessões e filtra as carregadas por título, branch, pasta ou conta.",
+          "status": "testes",
+          "since": "0.11.0"
+        },
+        {
+          "id": "retomar-filtro-conta",
+          "name": "Filtro de conta no retomar",
+          "summary": "Lista só as sessões da conta escolhida, com a busca e o carregar mais valendo dentro dela.",
+          "status": "testes",
+          "since": "0.12.0"
+        },
+        {
+          "id": "retomar-codex",
+          "name": "Sessões do Codex no retomar",
+          "summary": "As sessões do Codex entram na mesma lista de retomar que as do Claude Code.",
+          "status": "planejado",
+          "since": null
+        },
+        {
+          "id": "resumo-codex",
+          "name": "Resumo das sessões do Codex",
+          "summary": "TLDR e handoff também para as sessões do Codex encerradas.",
+          "status": "planejado",
+          "since": null
+        }
+      ]
+    },
+    {
+      "id": "telemetria",
+      "title": "Telemetria e gráficos",
+      "summary": "Quanto, como e com qual agente o uso acontece.",
+      "features": [
+        {
+          "id": "graficos-uso",
+          "name": "Gráficos de uso",
+          "summary": "Uma página com gráficos de sessões, custo e chamadas de ferramenta por período.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "graficos-acessiveis",
+          "name": "Gráficos com tabela acessível",
+          "summary": "Cada gráfico tem uma tabela para leitor de tela, legenda nos empilhados e nenhuma animação com movimento reduzido.",
+          "status": "testes",
+          "since": "0.7.0"
+        },
+        {
+          "id": "historico-rate-limit",
+          "name": "Histórico de limite de uso",
+          "summary": "Desenha as janelas de 5h e 7d ao longo do tempo, por conta e agente, sem transformar falta de dado em zero.",
+          "status": "producao",
+          "since": "0.5.5"
+        },
+        {
+          "id": "faixas-custo",
+          "name": "Faixas de custo",
+          "summary": "Custo médio contra mediano por conta, agente e modo de uso.",
+          "status": "testes",
+          "since": "0.8.0"
+        },
+        {
+          "id": "sessoes-por-dia",
+          "name": "Sessões por dia",
+          "summary": "Contagem diária de sessões por conta, agente e modo, com a cobertura da coleta de cada conta.",
+          "status": "testes",
+          "since": "0.8.0"
+        },
+        {
+          "id": "resumo-telemetria",
+          "name": "Resumo da telemetria no painel",
+          "summary": "Sem sessão selecionada, o painel central mostra o uso de hoje e da semana e a cota mais apertada por conta.",
+          "status": "testes",
+          "since": "0.9.0"
+        }
+      ]
+    },
+    {
+      "id": "contas",
+      "title": "Contas e cotas",
+      "summary": "Mais de uma conta de agente na mesma tela, cada uma com a própria cota.",
+      "features": [
+        {
+          "id": "grade-cotas",
+          "name": "Grade de cotas por conta",
+          "summary": "Barras de 5h e 7d de cada conta e agente no topo da lateral, com tempo até o reset e alerta a partir de 80%.",
+          "status": "producao",
+          "since": "0.2.4"
+        },
+        {
+          "id": "cota-ao-vivo",
+          "name": "Cota ao vivo da sessão",
+          "summary": "A grade usa o valor que a sessão aberta informa quando ele é mais novo que o histórico.",
+          "status": "producao",
+          "since": "0.3.0"
+        },
+        {
+          "id": "cor-conta-card",
+          "name": "Conta na cor dela",
+          "summary": "O card mostra a conta uma vez, na cor dela, com o fundo levemente tingido.",
+          "status": "testes",
+          "since": "0.9.1"
+        }
+      ]
+    },
+    {
+      "id": "agentes",
+      "title": "Agentes",
+      "summary": "Os agentes de código que o violeet sabe abrir e acompanhar.",
+      "features": [
+        {
+          "id": "agente-claude",
+          "name": "Claude Code",
+          "summary": "Abre e acompanha sessões do Claude Code, com modelo, contexto e tokens.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "agente-codex",
+          "name": "Codex",
+          "summary": "Abre e acompanha sessões do Codex.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "agente-cursor",
+          "name": "Cursor",
+          "summary": "Abre sessões do agente do Cursor.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "codex-turnos",
+          "name": "Turnos do Codex na barra",
+          "summary": "Mostra quantos turnos a conversa do Codex já teve, inclusive os interrompidos.",
+          "status": "testes",
+          "since": "0.5.1"
+        },
+        {
+          "id": "agente-opencode",
+          "name": "OpenCode",
+          "summary": "Abre sessões do OpenCode com o primeiro pedido; imagens no lançador e handoff ainda não valem para ele.",
+          "status": "experimental",
+          "since": "0.5.2"
+        },
+        {
+          "id": "opencode-dados",
+          "name": "Dados das sessões do OpenCode",
+          "summary": "Modelo, tokens, título, estado e contexto restante das sessões do OpenCode no card e na barra.",
+          "status": "testes",
+          "since": "0.5.6"
+        },
+        {
+          "id": "opencode-cotas",
+          "name": "Cotas do OpenCode",
+          "summary": "Mostra a cota do plano quando a CLI do OpenCode está logada; sem login, mostra só os tokens.",
+          "status": "experimental",
+          "since": "0.5.7"
+        }
+      ]
+    },
+    {
+      "id": "remoto",
+      "title": "Acesso remoto e celular",
+      "summary": "A mesma tela longe do computador onde os agentes rodam.",
+      "features": [
+        {
+          "id": "qualquer-navegador",
+          "name": "Abre em qualquer navegador",
+          "summary": "Nada para instalar no computador onde você está: a tela abre no navegador.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "celular",
+          "name": "Uso pelo celular",
+          "summary": "Acompanha e responde às sessões pelo celular, com teclas de atalho na tela.",
+          "status": "producao",
+          "since": null
+        },
+        {
+          "id": "toque-rolagem",
+          "name": "Rolagem por toque",
+          "summary": "No celular, arrastar um dedo rola a conversa mesmo em agentes que capturam o mouse.",
+          "status": "testes",
+          "since": "0.5.4"
+        },
+        {
+          "id": "terminal-remoto",
+          "name": "Terminal em outra máquina",
+          "summary": "Abre terminais simples em máquinas configuradas por SSH, e o card mostra onde cada um roda.",
+          "status": "testes",
+          "since": "0.5.0"
+        }
+      ]
+    }
+  ]
+}
