@@ -221,7 +221,7 @@
         {
           "id": "botoeira-composer",
           "name": "Botoeira do composer",
-          "summary": "Esc interrompe o turno e devolve ao rascunho o último texto enviado; enviar e to new session ficam ao lado do input.",
+          "summary": "Esc interrompe o turno e devolve ao rascunho o último texto enviado; enviar e “to new session” ficam ao lado do input.",
           "status": "producao",
           "since": "0.1.2"
         },
@@ -270,7 +270,7 @@
         {
           "id": "handoff-segundo-plano",
           "name": "Handoff em segundo plano",
-          "summary": "O to new session prepara o resumo para a próxima sessão enquanto o terminal e o composer seguem livres.",
+          "summary": "O botão “to new session” prepara o resumo para a próxima sessão enquanto o terminal e o composer seguem livres.",
           "status": "producao",
           "since": "0.1.5"
         },

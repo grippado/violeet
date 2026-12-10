@@ -138,14 +138,14 @@
   }
   .areas-nav a:hover { border-color: var(--purple); color: var(--fg-strong); }
   .area { padding: 40px 0 0; border-top: 0; }
-  .area h2 { font-size: 1.35rem; }
+  .area h3 { font-size: 1.35rem; }
   .area .section-lede { margin: 8px 0 16px; }
   .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .feature {
     display: grid; gap: 6px 16px; grid-template-columns: minmax(0, 1fr) auto;
     border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--bg-raised);
   }
-  .feature h3 { font-size: 1rem; grid-column: 1; }
+  .feature h4 { font-size: 1rem; grid-column: 1; }
   .feature p { margin: 0; grid-column: 1 / -1; font-size: 0.95rem; color: var(--fg-muted); }
   .feature-meta { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
   .since { font: 600 0.78rem/1 var(--mono); color: var(--fg-muted); }
@@ -198,7 +198,7 @@
   <div class="hero">
     <h1>O que o violeet <em>já faz</em>.</h1>
     <p class="lede">Cada recurso, agrupado por área, com uma frase do que faz, o status atual e a versão em que entrou.</p>
-    <ul id="areas-nav" class="areas-nav" aria-label="Áreas"></ul>
+    <nav id="areas-wrap" aria-label="Áreas" hidden><ul id="areas-nav" class="areas-nav"></ul></nav>
   </div>
 </header>
 
@@ -214,8 +214,9 @@
     <p class="eyebrow">Recursos</p>
     <h2 id="recursos-h">Tudo o que já existe, por área</h2>
     <p class="section-lede">Versões sem número são da base que já rodava antes da primeira versão numerada.</p>
-    <div id="features-list" aria-live="polite">
+    <div id="features-list" aria-busy="true">
       <p class="features-empty">Carregando os recursos…</p>
+      <noscript><p class="features-empty">A lista de recursos precisa de JavaScript. Os dados estão em <a href="features.json">features.json</a>.</p></noscript>
     </div>
     <p id="features-meta" class="features-meta" hidden></p>
   </section>
@@ -233,6 +234,8 @@
   var meta = document.getElementById("features-meta");
   var legend = document.getElementById("legend");
   var areasNav = document.getElementById("areas-nav");
+  var areasWrap = document.getElementById("areas-wrap");
+  var areaIdRe = /^[a-z0-9-]+$/;
   var known = ["producao", "testes", "experimental", "planejado"];
   var fallbackLabels = { "producao": "em produção", "testes": "em testes", "experimental": "experimental", "planejado": "planejado" };
   var versionRe = /^\d+\.\d+\.\d+$/;
@@ -257,6 +260,8 @@
     list.replaceChildren(el("p", "features-empty", "A lista de recursos não está disponível agora. Tente recarregar a página mais tarde."));
     legend.replaceChildren();
     areasNav.replaceChildren();
+    areasWrap.hidden = true;
+    list.removeAttribute("aria-busy");
     meta.hidden = true;
   }
 
@@ -281,11 +286,11 @@
     areas.forEach(function (a, i) {
       if (!a || typeof a !== "object") return;
       var features = Array.isArray(a.features) ? a.features : [];
-      var sid = "area-" + (i + 1);
+      var sid = typeof a.id === "string" && areaIdRe.test(a.id) ? "area-" + a.id : "area-" + (i + 1);
       var section = el("section", "area");
       section.id = sid;
       section.setAttribute("aria-labelledby", sid + "-h");
-      var h = el("h2", null, str(a.title));
+      var h = el("h3", null, str(a.title));
       h.id = sid + "-h";
       section.appendChild(h);
       if (str(a.summary)) section.appendChild(el("p", "section-lede", a.summary));
@@ -293,7 +298,7 @@
       features.forEach(function (f) {
         if (!f || typeof f !== "object") return;
         var li = el("li", "feature");
-        li.appendChild(el("h3", null, str(f.name)));
+        li.appendChild(el("h4", null, str(f.name)));
         var m = el("div", "feature-meta");
         var since = str(f.since);
         if (versionRe.test(since)) m.appendChild(el("span", "since", "desde " + since));
@@ -313,7 +318,9 @@
       navFrag.appendChild(navLi);
     });
     list.replaceChildren(frag);
+    list.removeAttribute("aria-busy");
     areasNav.replaceChildren(navFrag);
+    areasWrap.hidden = false;
 
     var lfrag = document.createDocumentFragment();
     known.forEach(function (k) {
