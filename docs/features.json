@@ -54,7 +54,7 @@
           "id": "lancador-celular",
           "name": "Lançador no celular",
           "summary": "Ocupa a tela inteira no celular e mantém o campo do pedido visível com o teclado aberto, inclusive no app instalado na tela inicial do iPhone.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.2.1"
         },
         {
@@ -124,7 +124,7 @@
           "id": "secao-status",
           "name": "Estados no cabeçalho da seção",
           "summary": "Mostra quantas sessões estão aguardando, ativas, ociosas ou terminadas em cada seção; a contagem de aguardando depende de o agente avisar que está esperando.",
-          "status": "experimental",
+          "status": "testes",
           "since": "0.5.11"
         },
         {
@@ -208,7 +208,7 @@
           "id": "barra-dados",
           "name": "Barra de dados da sessão",
           "summary": "Modelo, esforço, contexto restante e tokens de entrada, cache e saída logo acima do input.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.1.1"
         },
         {
@@ -222,28 +222,28 @@
           "id": "botoeira-composer",
           "name": "Botoeira do composer",
           "summary": "Esc interrompe o turno e devolve ao rascunho o último texto enviado; enviar e to new session ficam ao lado do input.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.1.2"
         },
         {
           "id": "input-recolhivel",
           "name": "Input que fecha e abre",
           "summary": "Recolhe a caixa de mensagem para o terminal ganhar a altura da tela.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.1.2"
         },
         {
           "id": "composer-imagens",
           "name": "Imagens no composer com a sessão rodando",
           "summary": "Cola, arrasta ou escolhe imagens para mandar ao agente no meio da conversa.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.2.0"
         },
         {
           "id": "composer-enxuto",
           "name": "Contador e anexo dentro do input",
           "summary": "O contador de bytes e o botão de anexar ficam no rodapé da caixa, sem roubar altura.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.3.1"
         },
         {
@@ -271,14 +271,14 @@
           "id": "handoff-segundo-plano",
           "name": "Handoff em segundo plano",
           "summary": "O to new session prepara o resumo para a próxima sessão enquanto o terminal e o composer seguem livres.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.1.5"
         },
         {
           "id": "retomar-claude",
           "name": "Retomar sessões do Claude Code",
           "summary": "Lista as sessões recentes do Claude Code, inclusive as abertas fora do violeet, e retoma numa sessão nova, com fork opcional.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.5.13"
         },
         {
@@ -362,7 +362,7 @@
           "id": "historico-rate-limit",
           "name": "Histórico de limite de uso",
           "summary": "Desenha as janelas de 5h e 7d ao longo do tempo, por conta e agente, sem transformar falta de dado em zero.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.5.5"
         },
         {
@@ -397,14 +397,14 @@
           "id": "grade-cotas",
           "name": "Grade de cotas por conta",
           "summary": "Barras de 5h e 7d de cada conta e agente no topo da lateral, com tempo até o reset e alerta a partir de 80%.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.2.4"
         },
         {
           "id": "cota-ao-vivo",
           "name": "Cota ao vivo da sessão",
           "summary": "A grade usa o valor que a sessão aberta informa quando ele é mais novo que o histórico.",
-          "status": "testes",
+          "status": "producao",
           "since": "0.3.0"
         },
         {
@@ -502,7 +502,7 @@
           "id": "terminal-remoto",
           "name": "Terminal em outra máquina",
           "summary": "Abre terminais simples em máquinas configuradas por SSH, e o card mostra onde cada um roda.",
-          "status": "experimental",
+          "status": "testes",
           "since": "0.5.0"
         }
       ]
