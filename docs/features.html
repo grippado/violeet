@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>violeet: recursos</title>
+<meta name="description" content="Tudo o que o violeet já faz, agrupado por área, com o status de cada recurso: em produção, em testes, experimental ou planejado.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="violeet-dark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --bg: #24203F;
+    --bg-raised: #2E2A4E;
+    --fg: #D9D6EC;
+    --fg-strong: #F3F1FF;
+    --fg-muted: #ADA7D8;
+    --line: #3A355E;
+    --selection: #3A355E;
+    --purple: #C78BF7;
+    --blue: #7FAEFF;
+    --green: #6FE39B;
+    --yellow: #F2C97B;
+    --on-accent: #24203F;
+    --sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #FAF8FE;
+      --bg-raised: #F1ECFC;
+      --fg: #2A2440;
+      --fg-strong: #1B1630;
+      --fg-muted: #55506E;
+      --line: #DED6F5;
+      --selection: #DED6F5;
+      --purple: #7C3AED;
+      --blue: #2B4ACB;
+      --green: #147A52;
+      --yellow: #8A5A0B;
+      --on-accent: #FAF8FE;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--selection); color: var(--fg-strong); }
+  a { color: var(--purple); text-underline-offset: 3px; }
+  a:hover { color: var(--blue); }
+  a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; color: var(--fg-strong); }
+  code, .mono { font-family: var(--mono); }
+
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--fg-strong); text-decoration: none; }
+  .brand img { width: 36px; height: 36px; }
+  .brand span { font: 700 1.35rem/1 var(--mono); letter-spacing: -0.01em; }
+  .topbar nav { display: flex; gap: 18px; font-size: 0.92rem; }
+  .topbar nav a { color: var(--fg-muted); text-decoration: none; }
+  .topbar nav a:hover { color: var(--fg-strong); }
+  @media (max-width: 560px) { .topbar nav { display: none; } }
+
+  .notice {
+    display: flex; gap: 14px; align-items: flex-start;
+    border: 1px solid var(--yellow);
+    background: color-mix(in srgb, var(--yellow) 12%, transparent);
+    color: var(--fg-strong);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 8px 0 0;
+  }
+  .notice-tag {
+    flex: none;
+    font: 700 0.72rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--yellow); color: var(--on-accent);
+    padding: 6px 8px; border-radius: 4px; margin-top: 2px;
+  }
+  .notice p { margin: 0; }
+  @media (max-width: 480px) { .notice { flex-direction: column; gap: 10px; } }
+
+  .hero { padding: 56px 0 64px; }
+  .hero h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); letter-spacing: -0.03em; max-width: 18ch; }
+  .hero h1 em { font-style: normal; color: var(--purple); }
+  .lede { font-size: 1.15rem; margin: 22px 0 0; max-width: 60ch; color: var(--fg); }
+  .harnesses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding: 0; list-style: none; }
+  .harnesses li {
+    font: 600 0.82rem/1 var(--mono);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 12px; color: var(--fg-strong);
+  }
+  .harnesses li::before { content: "› "; color: var(--purple); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .eyebrow {
+    font: 700 0.74rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--purple); margin: 0 0 12px;
+  }
+  h2 { font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.02em; }
+  .section-lede { margin: 12px 0 32px; max-width: 64ch; color: var(--fg-muted); }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .card {
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px; background: var(--bg-raised);
+  }
+  .card h3 { font-size: 1.02rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  .card h3::before {
+    content: ""; width: 10px; height: 10px; border-radius: 2px; flex: none;
+    background: var(--dot, var(--purple));
+  }
+  .card p { margin: 0; font-size: 0.95rem; color: var(--fg-muted); }
+
+  .legend { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 0; }
+  .legend div { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--bg-raised); }
+  .legend dt { margin: 0 0 8px; }
+  .legend dd { margin: 0; font-size: 0.92rem; color: var(--fg-muted); }
+  .legend .count { font: 600 0.8rem/1 var(--mono); color: var(--fg-muted); margin-left: 8px; }
+  .areas-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .areas-nav a {
+    display: inline-block; font: 600 0.82rem/1 var(--mono); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; color: var(--fg-strong);
+  }
+  .areas-nav a:hover { border-color: var(--purple); color: var(--fg-strong); }
+  .area { padding: 40px 0 0; border-top: 0; }
+  .area h2 { font-size: 1.35rem; }
+  .area .section-lede { margin: 8px 0 16px; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .feature {
+    display: grid; gap: 6px 16px; grid-template-columns: minmax(0, 1fr) auto;
+    border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--bg-raised);
+  }
+  .feature h3 { font-size: 1rem; grid-column: 1; }
+  .feature p { margin: 0; grid-column: 1 / -1; font-size: 0.95rem; color: var(--fg-muted); }
+  .feature-meta { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+  .since { font: 600 0.78rem/1 var(--mono); color: var(--fg-muted); }
+  @media (max-width: 480px) {
+    .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature-meta { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+  }
+  .badge {
+    flex: none;
+    font: 700 0.7rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 5px 8px; border-radius: 4px;
+    border: 1px solid var(--line); color: var(--fg-muted);
+  }
+  .badge[data-status="producao"] { background: var(--green); border-color: var(--green); color: var(--on-accent); }
+  .badge[data-status="testes"] { background: var(--yellow); border-color: var(--yellow); color: var(--on-accent); }
+  .badge[data-status="experimental"] { color: var(--purple); border-color: var(--purple); }
+  .badge[data-status="planejado"] { color: var(--blue); border-color: var(--blue); }
+  .features-meta { margin: 16px 0 0; font-size: 0.85rem; color: var(--fg-muted); }
+  .features-empty { border: 1px dashed var(--line); border-radius: 12px; padding: 20px; color: var(--fg-muted); margin: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 0.92rem; color: var(--fg-muted); }
+  footer p { margin: 0 0 8px; max-width: 64ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="./" aria-label="violeet, início">
+      <picture>
+        <source srcset="violeet-light.svg" media="(prefers-color-scheme: light)">
+        <img src="violeet-dark.svg" alt="" width="36" height="36">
+      </picture>
+      <span>violeet</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="./">Início</a>
+      <a href="#legenda">Legenda</a>
+      <a href="#recursos">Recursos</a>
+      <a href="./#roadmap">Roadmap</a>
+    </nav>
+  </div>
+
+  <div class="notice" role="note">
+    <span class="notice-tag">Em desenvolvimento</span>
+    <p>O violeet ainda está sendo construído e não tem versão para instalar. Esta página lista o que já existe na versão de uso diário, com um status honesto para cada recurso.</p>
+  </div>
+
+  <div class="hero">
+    <h1>O que o violeet <em>já faz</em>.</h1>
+    <p class="lede">Cada recurso, agrupado por área, com uma frase do que faz, o status atual e a versão em que entrou.</p>
+    <ul id="areas-nav" class="areas-nav" aria-label="Áreas"></ul>
+  </div>
+</header>
+
+<main>
+  <section id="legenda" aria-labelledby="legenda-h">
+    <p class="eyebrow">Legenda</p>
+    <h2 id="legenda-h">O que cada status quer dizer</h2>
+    <p class="section-lede">Em produção só quando há uso real registrado. O que está no ar sem essa validação aparece como em testes.</p>
+    <dl id="legend" class="legend"></dl>
+  </section>
+
+  <section id="recursos" aria-labelledby="recursos-h">
+    <p class="eyebrow">Recursos</p>
+    <h2 id="recursos-h">Tudo o que já existe, por área</h2>
+    <p class="section-lede">Versões sem número são da base que já rodava antes da primeira versão numerada.</p>
+    <div id="features-list" aria-live="polite">
+      <p class="features-empty">Carregando os recursos…</p>
+    </div>
+    <p id="features-meta" class="features-meta" hidden></p>
+  </section>
+</main>
+
+<footer>
+  <p>O código do violeet vive num laboratório privado até a versão aberta. Quando ela sair, o código volta para este repositório.</p>
+  <p>O violeet veste o <a href="https://github.com/grippado/violeeter">violeeter</a>, o tema de cores de onde vem esta paleta.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var list = document.getElementById("features-list");
+  var meta = document.getElementById("features-meta");
+  var legend = document.getElementById("legend");
+  var areasNav = document.getElementById("areas-nav");
+  var known = ["producao", "testes", "experimental", "planejado"];
+  var fallbackLabels = { "producao": "em produção", "testes": "em testes", "experimental": "experimental", "planejado": "planejado" };
+  var versionRe = /^\d+\.\d+\.\d+$/;
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = String(text);
+    return node;
+  }
+
+  function str(v) { return typeof v === "string" ? v : ""; }
+
+  function badge(status, labels) {
+    var s = known.indexOf(status) >= 0 ? status : "";
+    var b = el("span", "badge", s ? labels[s] : "sem status");
+    if (s) b.setAttribute("data-status", s);
+    return b;
+  }
+
+  function fail() {
+    list.replaceChildren(el("p", "features-empty", "A lista de recursos não está disponível agora. Tente recarregar a página mais tarde."));
+    legend.replaceChildren();
+    areasNav.replaceChildren();
+    meta.hidden = true;
+  }
+
+  function render(data) {
+    var areas = data && Array.isArray(data.areas) ? data.areas : null;
+    if (!areas || areas.length === 0) { fail(); return; }
+
+    var labels = {};
+    var descriptions = {};
+    known.forEach(function (k) { labels[k] = fallbackLabels[k]; descriptions[k] = ""; });
+    (Array.isArray(data.statuses) ? data.statuses : []).forEach(function (s) {
+      if (!s || known.indexOf(s.id) < 0) return;
+      if (str(s.label)) labels[s.id] = s.label;
+      descriptions[s.id] = str(s.description);
+    });
+
+    var counts = {};
+    known.forEach(function (k) { counts[k] = 0; });
+
+    var frag = document.createDocumentFragment();
+    var navFrag = document.createDocumentFragment();
+    areas.forEach(function (a, i) {
+      if (!a || typeof a !== "object") return;
+      var features = Array.isArray(a.features) ? a.features : [];
+      var sid = "area-" + (i + 1);
+      var section = el("section", "area");
+      section.id = sid;
+      section.setAttribute("aria-labelledby", sid + "-h");
+      var h = el("h2", null, str(a.title));
+      h.id = sid + "-h";
+      section.appendChild(h);
+      if (str(a.summary)) section.appendChild(el("p", "section-lede", a.summary));
+      var ul = el("ul", "features");
+      features.forEach(function (f) {
+        if (!f || typeof f !== "object") return;
+        var li = el("li", "feature");
+        li.appendChild(el("h3", null, str(f.name)));
+        var m = el("div", "feature-meta");
+        var since = str(f.since);
+        if (versionRe.test(since)) m.appendChild(el("span", "since", "desde " + since));
+        m.appendChild(badge(f.status, labels));
+        li.appendChild(m);
+        if (str(f.summary)) li.appendChild(el("p", null, f.summary));
+        if (known.indexOf(f.status) >= 0) counts[f.status] += 1;
+        ul.appendChild(li);
+      });
+      section.appendChild(ul);
+      frag.appendChild(section);
+
+      var navLi = el("li");
+      var link = el("a", null, str(a.title));
+      link.href = "#" + sid;
+      navLi.appendChild(link);
+      navFrag.appendChild(navLi);
+    });
+    list.replaceChildren(frag);
+    areasNav.replaceChildren(navFrag);
+
+    var lfrag = document.createDocumentFragment();
+    known.forEach(function (k) {
+      var row = el("div");
+      var dt = el("dt");
+      dt.appendChild(badge(k, labels));
+      dt.appendChild(el("span", "count", counts[k] === 1 ? "1 recurso" : counts[k] + " recursos"));
+      row.appendChild(dt);
+      row.appendChild(el("dd", null, descriptions[k]));
+      lfrag.appendChild(row);
+    });
+    legend.replaceChildren(lfrag);
+
+    var parts = [];
+    if (str(data.version)) parts.push("Versão de referência: " + data.version + ".");
+    if (str(data.updated)) parts.push("Atualizado em " + data.updated + ".");
+    if (parts.length) { meta.textContent = parts.join(" "); meta.hidden = false; }
+  }
+
+  try {
+    fetch("features.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(render)
+      .catch(fail);
+  } catch (e) {
+    fail();
+  }
+})();
+</script>
+</body>
+</html>
